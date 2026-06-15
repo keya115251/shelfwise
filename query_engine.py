@@ -304,9 +304,6 @@ def handle_regional_comparison(store, entities):
         promo_weeks=("promotion_flag", "sum"),
     ).round(1).reset_index().sort_values("total_revenue", ascending=False)
 
-    top_region = by_region.iloc[0]["region"]
-    top_revenue = by_region.iloc[0]["total_revenue"]
-
     scope_bits = []
     if entities["product"]:
         scope_bits.append(f"'{entities['product']}'")
@@ -314,12 +311,16 @@ def handle_regional_comparison(store, entities):
         scope_bits.append(f"the {entities['category']} category")
     scope = " for " + ", ".join(scope_bits) if scope_bits else ""
 
-    summary = (
+    lines = [
         f"Regional comparison{scope} "
-        f"({entities['week_start'].date()} to {entities['week_end'].date()}):\n\n"
-        f"- Top region by revenue: **{top_region}** (₹{top_revenue:,.2f})\n"
-        f"- Full breakdown below\n"
-    )
+        f"({entities['week_start'].date()} to {entities['week_end'].date()}):\n"
+    ]
+    for row in by_region.itertuples(index=False):
+        lines.append(
+            f"- {row.region}: {int(row.total_units):,} units, ₹{row.total_revenue:,.2f} revenue, "
+            f"{row.avg_weekly_units:.1f} avg units/week, {int(row.promo_weeks)} promo weeks"
+        )
+    summary = "\n".join(lines)
     return {"summary": summary, "table": by_region}
 
 
@@ -344,10 +345,19 @@ def handle_product_ranking(store, entities):
         scope_bits.append(f"in the {entities['category']} category")
     scope = " " + " ".join(scope_bits) if scope_bits else ""
 
-    summary = (
+    # Spell out the actual top entries in the summary text itself, so this
+    # is self-contained even if a downstream LLM phrasing step doesn't read
+    # the accompanying table.
+    lines = [
         f"{direction.title()} performing products by units sold{scope} "
         f"({entities['week_start'].date()} to {entities['week_end'].date()}):\n"
-    )
+    ]
+    for i, row in enumerate(by_product.itertuples(index=False), start=1):
+        lines.append(
+            f"{i}. {row.product_name} ({row.category}) — "
+            f"{int(row.total_units):,} units, ₹{row.total_revenue:,.2f} revenue"
+        )
+    summary = "\n".join(lines)
     return {"summary": summary, "table": by_product}
 
 
