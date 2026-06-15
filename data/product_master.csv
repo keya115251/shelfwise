@@ -1,0 +1,16 @@
+product_id,product_name,brand,category,sub_category,pack_size_ml,unit_price
+BEV-001,Spark Lemon Sparkling Water 500ml,Spark,Water,Sparkling Water,500,45.0
+BEV-002,Spark Orange Sparkling Water 500ml,Spark,Water,Sparkling Water,500,45.0
+BEV-003,PureSprings Still Water 1000ml,PureSprings,Water,Still Water,1000,30.0
+BEV-004,PureSprings Still Water 500ml,PureSprings,Water,Still Water,500,20.0
+BEV-005,CitrusBlast Orange Juice 1000ml,CitrusBlast,Juice,Fruit Juice,1000,110.0
+BEV-006,CitrusBlast Apple Juice 1000ml,CitrusBlast,Juice,Fruit Juice,1000,115.0
+BEV-007,Tropicana Mixed Fruit 250ml,Tropicana,Juice,Fruit Juice,250,40.0
+BEV-008,VoltMax Energy Drink 250ml,VoltMax,Energy,Energy Drink,250,95.0
+BEV-009,VoltMax Sugar-Free Energy 250ml,VoltMax,Energy,Energy Drink,250,99.0
+BEV-010,PowerSprint Sports Drink 500ml,PowerSprint,Energy,Sports Drink,500,60.0
+BEV-011,DairyFresh Milk Shake Chocolate 200ml,DairyFresh,Dairy,Milk Shake,200,35.0
+BEV-012,DairyFresh Milk Shake Vanilla 200ml,DairyFresh,Dairy,Milk Shake,200,35.0
+BEV-013,ColaCo Classic Cola 500ml,ColaCo,Carbonated,Cola,500,50.0
+BEV-014,ColaCo Diet Cola 500ml,ColaCo,Carbonated,Cola,500,50.0
+BEV-015,FizzUp Lemon-Lime Soda 750ml,FizzUp,Carbonated,Flavoured Soda,750,65.0
